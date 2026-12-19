@@ -1,3 +1,4 @@
+from .validation import validate_task
 task = {
     "id": 1,
     "title": "Complete Python assignment",
@@ -10,17 +11,25 @@ tasks = []
 def add_task(tasks):
     title = input("Enter task title: ").strip()
     description = input("Enter task description: ").strip()
+    due_date = input("Enter due date: ").strip()
 
-    task = {
-        "id": len(tasks) + 1,
-        "title": title,
-        "description": description,
-        "completed": False
-    }
+    try:
+        validate_task(title, description, due_date)
 
-    tasks.append(task)
+        task = {
+            "id": len(tasks) + 1,
+            "title": title,
+            "description": description,
+            "due_date": due_date,
+            "completed": False
+        }
 
-    print("Task added successfully!")
+        tasks.append(task)
+
+        print("Task added successfully!")
+
+    except ValueError as error:
+        print(error)
 
 
 def mark_complete(tasks):
