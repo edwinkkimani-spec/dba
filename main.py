@@ -1,5 +1,11 @@
-from  main import add_task, mark_complete, view_pending, track_progress
-from main import validate_title, validate_task_id
+from task_manager.task_utils import (
+    add_task,
+    mark_complete,
+    view_pending,
+    calculate_progress
+)
+
+from task_manager.validation import validate_task
 tasks = []
 
 while True:
@@ -22,7 +28,7 @@ while True:
         view_pending(tasks)
 
     elif choice == "4":
-        track_progress(tasks)
+       print(calculate_progress(tasks))
 
     elif choice == "5":
         print("Goodbye!")

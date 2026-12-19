@@ -23,11 +23,6 @@ def add_task(tasks):
     print("Task added successfully!")
 
 
-    def validate_title(title):
-      if not title:
-        return False
-
-    return True
 def mark_complete(tasks):
     task_id = int(input("Enter task ID: "))
 
