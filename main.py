@@ -28,7 +28,7 @@ while True:
         view_pending(tasks)
 
     elif choice == "4":
-       print(calculate_progress(tasks))
+     print(calculate_progress(tasks))
 
     elif choice == "5":
         print("Goodbye!")

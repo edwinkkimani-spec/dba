@@ -38,3 +38,17 @@ def view_pending(tasks):
     for task in tasks:
         if task["completed"] == False:
             print(task["id"], task["title"])
+
+def calculate_progress(tasks):
+    if not tasks:
+        return 0.0
+
+    completed_tasks = 0
+
+    for task in tasks:
+        if task["completed"]:
+            completed_tasks += 1
+
+    progress = (completed_tasks / len(tasks)) * 100
+
+    return progress
