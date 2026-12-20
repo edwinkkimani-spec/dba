@@ -6,18 +6,21 @@ def validate_title(title):
         raise ValueError("Task title must be at least 3 characters long.")
 
     return True
-def validate_task(title, description, due_date):
-    if not title:
-        raise ValueError("Title cannot be empty.")
 
-    if len(title) < 3:
-        raise ValueError("Title must be at least 3 characters.")
 
+def validate_description(description):
     if not description:
-        raise ValueError("Description cannot be empty.")
+        raise ValueError("Task description cannot be empty.")
 
-    if len(description) < 3:
-        raise ValueError("Description must be at least 3 characters.")
+    if len(description) < 5:
+        raise ValueError("Task description must be at least 5 characters long.")
+
+    return True
+
+
+def validate_task(title, description, due_date):
+    validate_title(title)
+    validate_description(description)
 
     if not due_date:
         raise ValueError("Due date cannot be empty.")

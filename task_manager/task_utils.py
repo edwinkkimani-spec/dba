@@ -7,7 +7,6 @@ task = {
 }
 
 tasks = []
-
 def add_task(tasks):
     title = input("Enter task title: ").strip()
     description = input("Enter task description: ").strip()
@@ -25,7 +24,6 @@ def add_task(tasks):
         }
 
         tasks.append(task)
-
         print("Task added successfully!")
 
     except ValueError as error:
