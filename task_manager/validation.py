@@ -15,6 +15,9 @@ def validate_description(description):
     if len(description) < 5:
         raise ValueError("Task description must be at least 5 characters long.")
 
+    if len(description) > 500:
+        raise ValueError("Task description cannot exceed 500 characters.")
+
     return True
 
 
